@@ -1,15 +1,6 @@
 import TokenHotbar from "../hotbar/hotbar.mjs";
 import { RollDialog } from "../hotbar/roll-dialog.mjs";
 
-export function dnd5eSpecificSettings() {
-  const maxHP = game.settings.get("pazindor-token-hotbar", "maxHpPath");
-  if (!maxHP) game.settings.set("pazindor-token-hotbar", "maxHpPath", "system.attributes.hp.max");
-  const currentHP = game.settings.get("pazindor-token-hotbar", "currentHpPath");
-  if (!currentHP) game.settings.set("pazindor-token-hotbar", "currentHpPath", "system.attributes.hp.value");
-  const tempHP = game.settings.get("pazindor-token-hotbar", "tempHpPath");
-  if (!tempHP) game.settings.set("pazindor-token-hotbar", "tempHpPath", "system.attributes.hp.temp");
-}
-
 export function dnd5eConfig() {
   PTH.portraitOverlay = portraitOverlay;
   PTH.customDropHandler = dropHandler;
@@ -138,65 +129,65 @@ export function dnd5eConfig() {
   // Context menu
   PTH.contextMenu = [
     {
-      name: "PTH.DND5E.EQUIP_ITEM",
+      label: "PTH.EQUIP_ITEM",
       icon: '<i class="fa-solid fa-shield-halved"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.system.hasOwnProperty("equipped") && !item.system.equipped;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         item.update({["system.equipped"]: true})
       }
     },
     {
-      name: "PTH.DND5E.UNEQUIP_ITEM",
+      label: "PTH.UNEQUIP_ITEM",
       icon: '<i class="fa-solid fa-shield-halved"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.system.hasOwnProperty("equipped") && item.system.equipped;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         item.update({["system.equipped"]: false})
       }
     },
     {
-      name: "PTH.DND5E.ATTUNE_ITEM",
+      label: "PTH.ATTUNE_ITEM",
       icon: '<i class="fa-solid fa-sun"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return !!item.system.attunement && !item.system.attuned;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         item.update({["system.attuned"]: true})
       }
     },
     {
-      name: "PTH.DND5E.UNATTUNE_ITEM",
+      label: "PTH.UNATTUNE_ITEM",
       icon: '<i class="fa-solid fa-sun"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return !!item.system.attunement && item.system.attuned;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         item.update({["system.attuned"]: false})
       }
     },
     {
-      name: "PTH.DND5E.PREPARE_SPELL",
+      label: "PTH.DND5E.PREPARE_SPELL",
       icon: '<i class="fa-solid fa-sun"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
 
@@ -204,16 +195,16 @@ export function dnd5eConfig() {
         if (prepared == null) return false;
         return prepared === 0
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         item.update({["system.prepared"]: 1});
       }
     },
     {
-      name: "PTH.DND5E.UNPREPARE_SPELL",
+      label: "PTH.DND5E.UNPREPARE_SPELL",
       icon: '<i class="fa-solid fa-sun"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
 
@@ -221,8 +212,8 @@ export function dnd5eConfig() {
         if (prepared == null) return false;
         return prepared === 1
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         item.update({["system.prepared"]: 0});
       }
@@ -282,6 +273,14 @@ export function dnd5eConfig() {
       }
     },
   ]
+
+  // Health Paths
+  PTH.health = {
+    current: "system.attributes.hp.value",
+    max: "system.attributes.hp.max",
+    temp: "system.attributes.hp.temp",
+    negative: false
+  }
 }
 
 //============== OTHER FUNCTIONS ==============
@@ -336,7 +335,7 @@ function portraitOverlay(actor) {
 
 function printDeathOverlay() {
   let content = '<div class="main-overlay" style="margin-top: 20px; padding: 2px;">';
-  content += `<div style="display: flex; justify-content: center; align-items:center;" data-tooltip="${game.i18n.localize('PTH.DND5E.DEATH')}">`
+  content += `<div style="display: flex; justify-content: center; align-items:center;" data-tooltip="${game.i18n.localize('PTH.DEATH')}">`
   content += '<i class="fa-solid fa-5x fa-skull" style="margin: 0px 3px; color: #ff0000; text-shadow: -1px 0 #000000, 0 1px #000000, 1px 0 #000000, 0 -1px #000000;"></i>'
   content += '</div>';
   content += '</div>';

@@ -110,37 +110,4 @@ export function registerTokenHotbarSettings() {
     name: "PTH.SETTINGS.RESOURCE_3_COLOR",
     type: String
   });
-
-  game.settings.register("pazindor-token-hotbar", "maxHpPath", {
-    scope: "world",
-    config: true,
-    default: "",
-    name: "PTH.SETTINGS.MAX_HP",
-    type: String
-  });
-
-  game.settings.register("pazindor-token-hotbar", "currentHpPath", {
-    scope: "world",
-    config: true,
-    default: "",
-    name: "PTH.SETTINGS.CURRENT_HP",
-    type: String
-  });
-
-  game.settings.register("pazindor-token-hotbar", "tempHpPath", {
-    scope: "world",
-    config: true,
-    default: "",
-    name: "PTH.SETTINGS.TEMP_HP",
-    type: String
-  });
-
-  game.settings.register("pazindor-token-hotbar", "negativeHealth", {
-    scope: "world",
-    config: true,
-    default: false,
-    name: "PTH.SETTINGS.NEGATIVE_HEALTH",
-    hint: "PTH.SETTINGS.NEGATIVE_HEALTH_HINT",
-    type: Boolean
-  });
 }

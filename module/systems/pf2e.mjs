@@ -1,15 +1,6 @@
 import TokenHotbar from "../hotbar/hotbar.mjs";
 import { RollDialog } from "../hotbar/roll-dialog.mjs";
 
-export function pf2eSpecificSettings() {
-  const maxHP = game.settings.get("pazindor-token-hotbar", "maxHpPath");
-  if (!maxHP) game.settings.set("pazindor-token-hotbar", "maxHpPath", "system.attributes.hp.max");
-  const currentHP = game.settings.get("pazindor-token-hotbar", "currentHpPath");
-  if (!currentHP) game.settings.set("pazindor-token-hotbar", "currentHpPath", "system.attributes.hp.value");
-  const tempHP = game.settings.get("pazindor-token-hotbar", "tempHpPath");
-  if (!tempHP) game.settings.set("pazindor-token-hotbar", "tempHpPath", "system.attributes.hp.temp");
-}
-
 export function pf2eConfig() {
   PTH.portraitOverlay = portraitOverlay;
   PTH.customDropHandler = dropHandler;
@@ -154,16 +145,16 @@ export function pf2eConfig() {
   // Context Menu
   PTH.contextMenu = [
     {
-      name: "PTH.PF2E.LOWER_SHIELD",
+      label: "PTH.PF2E.LOWER_SHIELD",
       icon: '<i class="fa-solid fa-shield fa-fw"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         if (item.type !== "shield") return false;
         return !!shieldRaised(item);
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         const raise = game.pf2e.actions?.raiseAShield;
         if (!raise) return;
@@ -171,16 +162,16 @@ export function pf2eConfig() {
       }
     },
     {
-      name: "PTH.PF2E.RAISE_SHIELD",
+      label: "PTH.PF2E.RAISE_SHIELD",
       icon: '<i class="fa-solid fa-shield fa-fw"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         if (item.type !== "shield") return false;
         return !!!shieldRaised(item);
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         const raise = game.pf2e.actions?.raiseAShield;
         if (!raise) return;
@@ -188,87 +179,87 @@ export function pf2eConfig() {
       }
     },
     {
-      name: "PTH.PF2E.HOLD_ITEM_1H",
+      label: "PTH.PF2E.HOLD_ITEM_1H",
       icon: '<span class="fa-stack fa-fw fa-2xs" style="margin-right: 7px; margin-left: -3px;"><i class="fa-solid fa-hand-back-fist fa-stack-2x"></i><i class="fa-solid fa-1 fa-inverse fa-stack-1x" style="color: #000000; font-size: 8px; left: 1px; bottom: 1px;"></i></span>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.system.hasOwnProperty("equipped");
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         equipChange(item, "held", 1);
       }
     },
     {
-      name: "PTH.PF2E.HOLD_ITEM_2H",
+      label: "PTH.PF2E.HOLD_ITEM_2H",
       icon: '<span class="fa-stack fa-fw fa-2xs" style="margin-right: 7px; margin-left: -3px;"><i class="fa-solid fa-hand-back-fist fa-stack-2x"></i><i class="fa-solid fa-2 fa-inverse fa-stack-1x" style="color: #000000; font-size: 8px; left: 1px; bottom: 1px;"></i></span>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.system.hasOwnProperty("equipped");
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         equipChange(item, "held", 2);
       }
     },
     {
-      name: "PTH.PF2E.WEAR_ITEM",
+      label: "PTH.PF2E.WEAR_ITEM",
       icon: '<i class="fa-solid fa-shirt fa-fw"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.system.hasOwnProperty("equipped");
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         equipChange(item, "worn");
       }
     },
     {
-      name: "PTH.PF2E.INVEST_ITEM",
+      label: "PTH.PF2E.INVEST_ITEM",
       icon: '<i class="fa-solid fa-gem fa-fw"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         const canInvest = item.isInvested != null;
         return item.system.hasOwnProperty("equipped") && canInvest;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         if (item.actor) item.actor.toggleInvested(item.id);
       }
     },
     {
-      name: "PTH.PF2E.STOW_ITEM",
+      label: "PTH.PF2E.STOW_ITEM",
       icon: '<i class="fa-solid fa-box fa-fw"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         const canStow = item.actor.itemTypes.backpack.some(i => i.system.stowing && !i.isInContainer);
         return item.system.hasOwnProperty("equipped") && canStow;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         equipChange(item, "stowed");
       }
     },
     {
-      name: "PTH.PF2E.DROP_ITEM",
+      label: "PTH.PF2E.DROP_ITEM",
       icon: '<i class="fa-solid fa-grip-lines fa-fw"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.system.hasOwnProperty("equipped");
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         equipChange(item, "dropped");
       }
@@ -303,6 +294,13 @@ export function pf2eConfig() {
       filter: item => itemCostFilter(item, "reaction")
     },
   ]
+
+  PTH.health = {
+    current: "system.attributes.hp.value",
+    max: "system.attributes.hp.max",
+    temp: "system.attributes.hp.temp",
+    negative: false
+  }
 }
 
 

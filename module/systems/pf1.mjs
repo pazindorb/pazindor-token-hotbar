@@ -1,16 +1,6 @@
 import TokenHotbar from "../hotbar/hotbar.mjs";
 import { RollDialog } from "../hotbar/roll-dialog.mjs";
 
-export function pf1SpecificSettings() {
-  const maxHP = game.settings.get("pazindor-token-hotbar", "maxHpPath");
-  if (!maxHP) game.settings.set("pazindor-token-hotbar", "maxHpPath", "system.attributes.hp.max");
-  const currentHP = game.settings.get("pazindor-token-hotbar", "currentHpPath");
-  if (!currentHP) game.settings.set("pazindor-token-hotbar", "currentHpPath", "system.attributes.hp.value");
-  const tempHP = game.settings.get("pazindor-token-hotbar", "tempHpPath");
-  if (!tempHP) game.settings.set("pazindor-token-hotbar", "tempHpPath", "system.attributes.hp.temp");
-  game.settings.set("pazindor-token-hotbar", "negativeHealth", true);
-}
-
 export function pf1Config() {
   PTH.customDropHandler = dropHandler;
   PTH.customSlotConfigHandler = (slot) => {
@@ -20,7 +10,7 @@ export function pf1Config() {
   }
 
   PTH.handleSlotUse = async (slot, options) => {
-    const event = getEvent(options);
+    const event = options?.event || {};
     switch (slot.slotType) {
       case "item": {
         const item = ui.hotbar.actor.items.get(slot.itemId);
@@ -92,82 +82,82 @@ export function pf1Config() {
 
   PTH.contextMenu = [
     {
-      name: "PTH.PF1.EQUIP_ITEM",
+      label: "PTH.PF1.EQUIP_ITEM",
       icon: '<i class="fa-solid fa-shield-halved"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return canEquip(item) && !item.system.equipped;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (item) item.setActive?.(true) ?? item.update({["system.equipped"]: true});
       }
     },
     {
-      name: "PTH.PF1.UNEQUIP_ITEM",
+      label: "PTH.PF1.UNEQUIP_ITEM",
       icon: '<i class="fa-solid fa-shield-halved"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return canEquip(item) && item.system.equipped;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (item) item.setActive?.(false) ?? item.update({["system.equipped"]: false});
       }
     },
     {
-      name: "PTH.PF1.CARRY_ITEM",
+      label: "PTH.PF1.CARRY_ITEM",
       icon: '<i class="fa-solid fa-person-walking-luggage"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.isPhysical && item.system.carried === false;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (item) item.update({["system.carried"]: true});
       }
     },
     {
-      name: "PTH.PF1.DROP_ITEM",
+      label: "PTH.PF1.DROP_ITEM",
       icon: '<i class="fa-solid fa-grip-lines"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.isPhysical && item.system.carried !== false;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (item) item.update({["system.carried"]: false, ["system.equipped"]: false});
       }
     },
     {
-      name: "PTH.PF1.PREPARE_SPELL",
+      label: "PTH.PF1.PREPARE_SPELL",
       icon: '<i class="fa-solid fa-sun"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.type === "spell" && !item.system.atWill && item.system.preparation?.value <= 0;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (!item) return;
         const max = Math.max(item.system.preparation?.max ?? 1, 1);
         item.update({["system.preparation.value"]: 1, ["system.preparation.max"]: max});
       }
     },
     {
-      name: "PTH.PF1.UNPREPARE_SPELL",
+      label: "PTH.PF1.UNPREPARE_SPELL",
       icon: '<i class="fa-regular fa-sun"></i>',
-      condition: li => {
+      visible: li => {
         const item = TokenHotbar.itemSlotFilled(li);
         if (!item) return false;
         return item.type === "spell" && !item.system.atWill && item.system.preparation?.value > 0;
       },
-      callback: li => {
-        const item = TokenHotbar.itemSlotFilled(li);
+      onClick: (event, target)  => {
+        const item = TokenHotbar.getItemFromSlot(target.dataset.index, target.dataset.section);
         if (item) item.update({["system.preparation.value"]: 0});
       }
     },
@@ -200,10 +190,13 @@ export function pf1Config() {
       filter: slot => activationFilter(slot, "full")
     },
   ]
-}
 
-function getEvent(options) {
-  return options?.event ?? options ?? null;
+  PTH.health = {
+    current: "system.attributes.hp.value",
+    max: "system.attributes.hp.max",
+    temp: "system.attributes.hp.temp",
+    negative: true
+  }
 }
 
 function canEquip(item) {

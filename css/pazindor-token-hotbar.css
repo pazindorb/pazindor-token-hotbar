@@ -26,6 +26,18 @@
   direction: rtl;
   transform: rotate(180deg);
 }
+#ui-bottom #hotbar #hotbar-controls-left .action-buttons .value-path, #ui-bottom #hotbar #hotbar-controls-left .next-turn .value-path, #ui-bottom #hotbar #hotbar-controls-right .action-buttons .value-path, #ui-bottom #hotbar #hotbar-controls-right .next-turn .value-path {
+  width: 36px;
+  height: 36px;
+  background-color: #232324;
+  color: #9099b6;
+  border-color: #0c1f5e;
+  border-width: 2px;
+  text-align: center;
+  font-size: 24px;
+  font-family: "Humaroid";
+  pointer-events: all;
+}
 #ui-bottom #hotbar #hotbar-controls-left .action-buttons .action-button, #ui-bottom #hotbar #hotbar-controls-left .action-buttons .next-turn-button, #ui-bottom #hotbar #hotbar-controls-left .next-turn .action-button, #ui-bottom #hotbar #hotbar-controls-left .next-turn .next-turn-button, #ui-bottom #hotbar #hotbar-controls-right .action-buttons .action-button, #ui-bottom #hotbar #hotbar-controls-right .action-buttons .next-turn-button, #ui-bottom #hotbar #hotbar-controls-right .next-turn .action-button, #ui-bottom #hotbar #hotbar-controls-right .next-turn .next-turn-button {
   width: 36px;
   height: 36px;
@@ -210,6 +222,9 @@
   margin-left: 28px;
   border-radius: 0 4px 0 10px;
   padding: 2px 2px 3px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 #ui-bottom #hotbar.token-hotbar #action-bar .section-wrapper .show-quantity {
   display: flex;
