@@ -4,6 +4,8 @@
   "PTH.CONFIG": "Configure Token Hotbar",
   "PTH.ORIGINAL": "Modify Prototype Actor",
   "PTH.LOCKED": "Hotbar Locked",
+  "PTH.DEATH": "You are Dead",
+  "HOTBAR.MENU": "Open Menu",
   "PTH.FILL": "Fill Token Hotbar",
   "PTH.FILTER.SELECT": "Selected Filter: ",
   "PTH.FILTER.NONE": "None",
@@ -67,6 +69,12 @@
   "PTH.SETTINGS.RESOURCE_3_NAME": "Resource 3 Label default",
   "PTH.SETTINGS.RESOURCE_3_PATH": "Resource 3 Path default",
 
+  "PTH.EQUIP_ITEM": "Equip Item",
+  "PTH.UNEQUIP_ITEM": "Unequip Item",
+  "PTH.ATTUNE_ITEM": "Attune Item",
+  "PTH.UNATTUNE_ITEM": "Unattune Item",
+
+
   "PTH.DND5E.FILTER.ACTIVITY": "Activity",
   "PTH.DND5E.FILTER.ACTION": "Action",
   "PTH.DND5E.FILTER.BONUS_ACTION": "Bonus Action",
@@ -79,14 +87,10 @@
   "PTH.DND5E.DEATH_SAVE": "Roll Death Save",
   "PTH.DND5E.CONCENTRATION": "Roll Concentration Check",
   "PTH.DND5E.DYING": "You are Dying",
-  "PTH.DND5E.DEATH": "You are Dead",
 
-  "PTH.DND5E.EQUIP_ITEM": "Equip Item",
-  "PTH.DND5E.UNEQUIP_ITEM": "Unequip Item",
-  "PTH.DND5E.ATTUNE_ITEM": "Attune Item",
-  "PTH.DND5E.UNATTUNE_ITEM": "Unattune Item",
   "PTH.DND5E.PREPARE_SPELL": "Prepare Spell",
   "PTH.DND5E.UNPREPARE_SPELL": "Unprepare Spell",
+
 
   "PTH.PF1.FILTER.STANDARD": "Standard Action",
   "PTH.PF1.FILTER.MOVE": "Move Action",
@@ -131,6 +135,30 @@
 
   "PTH.PF2E.SPELL.SELECT_RANK": "Select Spell Rank",
   "PTH.PF2E.SPELL.RANK": "Rank: ",
-  "PTH.PF2E.INITIATIVE_SELECT": "Select Initiative Skill"
+  "PTH.PF2E.INITIATIVE_SELECT": "Select Initiative Skill",
 
+  "PTH.DC20.AUTOFILL": "What kind of autofill",
+  "PTH.DC20.AUTOFILL_FAV": "Marked as Favorites",
+  "PTH.DC20.AUTOFILL_ACT": "All Actions",
+
+  "PTH.DC20.RUN_MACRO": "Run On Demand Macro",
+  "PTH.DC20.TOGGLE_ON": "Toggle Item On",
+  "PTH.DC20.TOGGLE_OFF": "Toggle Item Off",
+
+  "PTH.DC20.SUSTAIN": "Handle Sustained Spells",
+  "PTH.DC20.HELD_ACTION": "Trigger Held Action",
+  "PTH.DC20.BASIC_ROLL": "Roll Check/Save",
+  "PTH.DC20.BASIC_ACTIONS": "Perform Basic Action",
+  "PTH.DC20.HELP_ACTION": "Perform Help Action",
+  "PTH.DC20.MOVE_ACTION": "Perform Move Action",
+  "PTH.DC20.MOVE_POINTS": "Remaining Movement Points",
+  "PTH.DC20.REST": "Start Rest",
+
+  "PTH.DC20.HELP_DICE_DELETE": "Do you want to remove that Help Dice?",
+
+  "PTH.DC20.FILTER.REACTION": "Reaction",
+  "PTH.DC20.FILTER.ATTACK": "Attack",
+  "PTH.DC20.FILTER.MARTIAL_CHECK": "Martial Check",
+  "PTH.DC20.FILTER.SPELL_CHECK": "Spell Check",
+  "PTH.DC20.FILTER.OTHER_CHECK": "Other Checks"
 }

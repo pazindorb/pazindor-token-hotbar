@@ -12,8 +12,15 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     return slot;
   }
 
+  static getItemFromSlot(index, sectionKey) {
+    const slot = TokenHotbar.getSlot(index, sectionKey);
+    if (slot.slotType !== "item") return false;
+    const item = ui.hotbar.actor.items.get(slot.itemId);
+    return item ?? false;
+  }
+
   static slotFilled(li) {
-    if (!li.classList.contains("pth-slot")) return false;
+    if (!li.classList?.contains("pth-slot")) return false;
     const dataset = li.dataset;
     const slot = TokenHotbar.getSlot(dataset.index, dataset.section);
     return slot ?? false;
@@ -81,6 +88,10 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     initialized.actions.autofill = this._onAutofill;
     initialized.actions.original = this._onOriginal;
     initialized.actions.useSlot = this._onUseSlot;
+
+    // DC20 specific actions
+    initialized.actions.spendAP = () => this.actor.resources.ap.canSpend(1) && this.actor.resources.ap.spend(1);
+    initialized.actions.regainAP = () => this.actor.resources.ap.regain(1);
     
     // Register system specific actions
     if (PTH.actions) {
@@ -103,7 +114,7 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
 
   _getContextMenuOptions() {
     const options = super._getContextMenuOptions();
-    options[1].condition = li => !this.tokenHotbar;
+    options[1].visible = li => !this.tokenHotbar;
 
     this._filterContextMenu(options);
     this._itemSlotContextMenu(options);
@@ -119,17 +130,17 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
 
     // Register default settings
     options.push({
-      name: "PTH.OPEN_CONFIG",
+      label: "PTH.OPEN_CONFIG",
       icon: '<i class="fa-solid fa-pen-to-square"></i>',
-      condition: li => TokenHotbar.slotFilled(li),
-      callback: li => this._onOpenSlotConfig(li.dataset.index, li.dataset.section)
+      visible: li => TokenHotbar.slotFilled(li),
+      onClick: (event, target) => this._onOpenSlotConfig(target.dataset.index, target.dataset.section)
     });
     options.push({
-      name: "PTH.EMPTY_SLOT",
+      label: "PTH.EMPTY_SLOT",
       icon: '<i class="fa-solid fa-xmark"></i>',
-      condition: li => TokenHotbar.slotFilled(li),
-      callback: li => {
-        const dataset = li.dataset;
+      visible: li => TokenHotbar.slotFilled(li),
+      onClick: (event, target) => {
+        const dataset = target.dataset;
         this.actor.update({[`flags.tokenHotbar.${dataset.section}.${dataset.index}`]: null});
       }
     });
@@ -142,10 +153,10 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     for (let i = 0; i < filters.length; i++) {
       const filter = filters[i];
       options.push({
-        name: filter.label,
+        label: filter.label,
         icon: `<i class="${filter.icon}"></i>`,
-        condition: button => button.classList.contains("filter-button"),
-        callback: () => this._onFilterChange(i)
+        visible: button => button.classList.contains("filter-button"),
+        onClick: () => this._onFilterChange(i)
       });
     }
   }
@@ -219,13 +230,15 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     context.endTurnButton = this._isMyTurn();
     context.filter = this.filter;
     context.autofill = !!PTH.autofill;
+
+    if (game.system.id === "dc20rpg") this._dc20SpecificContext(context);
     if (tokenHotbarSettings.overlay && PTH.portraitOverlay) context.portraitOverlay = PTH.portraitOverlay(this.actor);
   }
 
   _prepareHealth() {
-    const maxHpPath = game.settings.get("pazindor-token-hotbar", "maxHpPath") || "";
-    const currentHpPath = game.settings.get("pazindor-token-hotbar", "currentHpPath") || "";
-    const tempHpPath = game.settings.get("pazindor-token-hotbar", "tempHpPath") || "";
+    const maxHpPath = PTH.health.max;
+    const currentHpPath = PTH.health.current;
+    const tempHpPath = PTH.health.temp;
 
     const maxHP = PDE.utils.getValueFromPath(this.actor, maxHpPath);
     const currentHP = PDE.utils.getValueFromPath(this.actor, currentHpPath);
@@ -373,10 +386,29 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
   }
 
   _prepareEffects(effectsConfig) {
-    const effects = this.actor.allApplicableEffects().filter(effect => effect.isTemporary);
+    const enabled = [];
+    const disabled = [];
+    const enabledByImage = new Map();
+    const disabledByImage = new Map();
+    this.actor.allApplicableEffects()
+        .filter(effect => effect.isTemporary || effect.showIcon === CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS)
+        .forEach(effect => {
+          const effects = effect.disabled ? disabled : enabled;
+          const effectsByImage = effect.disabled ? disabledByImage : enabledByImage;
+          const stackedEffect = effectsByImage.get(effect.img);
+
+          if (stackedEffect) {
+            stackedEffect.hotbarStack = (stackedEffect.hotbarStack ?? 1) + 1;
+          } else {
+            delete effect.hotbarStack;
+            effectsByImage.set(effect.img, effect);
+            effects.push(effect);
+          }
+        });
     const data = {
       position: effectsConfig.position,
-      effects: effects,
+      enabled: enabled,
+      disabled: disabled,
       rowSize: effectsConfig.rowSize,
     }
     return data;
@@ -392,17 +424,22 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     if (token) combatant.tokenId === token.id;
     return combatant.actorId === this.actor.id;
   }
+
+  _dc20SpecificContext(context) {
+    context.isDc20 = true;
+    context.help = this.actor.help.active;
+  }
   // ==================== CONTEXT =====================
 
   // ==================== ACTIONS =====================
   _onUseSlot(event, target) {
     const dataset = target.dataset;
-    this.useSlot(dataset.index, dataset.section);
+    this.useSlot(dataset.index, dataset.section, event);
   }
 
-  useSlot(index, section) {
+  useSlot(index, section, event) {
     const slot = TokenHotbar.getSlot(index, section);
-    if (slot) PTH.handleSlotUse(slot, event);
+    if (slot) PTH.handleSlotUse(slot, {event: event});
   }
 
   _onMouseDown(event) {
@@ -415,7 +452,14 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     if (event.target.classList.contains("effect-img")) {
       const dataset = event.target.dataset;
       const effect = this._getEffect(dataset.effectId);
-      if (effect) effect.update({disabled: !effect.disabled});
+      if (effect) {
+        if (game.system.id === "dc20rpg") {
+          if (event.shiftKey) effect.runManualEvent();
+          else if (effect.disabled) effect.enable();
+          else effect.disable();
+        }
+        else effect.update({disabled: !effect.disabled});
+      }
     }
   }
 
@@ -438,6 +482,12 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
       if (!confirmed) return;
       const effect = this._getEffect(dataset.effectId);
       if (effect) effect.delete();
+    }
+    if (event.target.classList.contains('help-dice') || event.target.parentElement.classList.contains('help-dice')) {
+      let key = event.target.dataset?.key;
+      if (!key) key = event.target.parentElement.dataset?.key;
+      const confirmed = await PDE.InputDialog.confirm(game.i18n.localize("PTH.DC20.HELP_DICE_DELETE"));
+      if (confirmed) this.actor.help.clear(key);
     }
   }
 
@@ -474,7 +524,7 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     const path = dataset.path;
     const value = parseInt(target.value);
 
-    const currentHpPath = game.settings.get("pazindor-token-hotbar", "currentHpPath");
+    const currentHpPath = PTH.health.current;
     if (cType === "actor-numeric") {
       const deltaAdd = target.value.startsWith("+");
       const deltaSub = target.value.startsWith("-");
@@ -517,10 +567,10 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
   _handleDeltaHpChange(value, subtract) {
     if (!this.actor) return;
     
-    const currentHpPath = game.settings.get("pazindor-token-hotbar", "currentHpPath");
-    const maxHpPath = game.settings.get("pazindor-token-hotbar", "maxHpPath");
-    const tempHpPath = game.settings.get("pazindor-token-hotbar", "tempHpPath");
-    const negativeHealth = game.settings.get("pazindor-token-hotbar", "negativeHealth");
+    const maxHpPath = PTH.health.max;
+    const currentHpPath = PTH.health.current;
+    const tempHpPath = PTH.health.temp;
+    const negativeHealth = PTH.health.negative;
     if (!currentHpPath || !maxHpPath) return;
 
     const current = foundry.utils.getProperty(this.actor, currentHpPath);
@@ -567,7 +617,7 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
 
   async _onAutofill() {
     if (!PTH.autofill) return;
-    const items = PTH.autofill(this.actor);
+    const items = await PTH.autofill(this.actor);
     if (!items || items.length === 0) return;
 
     await this._clearSection(this.actor.flags.tokenHotbar.sectionA, "sectionA");
@@ -649,7 +699,7 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
       // Override drop behavior
       if (this.lockHotbar) return;
       new foundry.applications.ux.DragDrop.implementation({
-        dragSelector: ".slot.full",
+        dragSelector: ".slot.full, .help-dice",
         dropSelector: ".slot",
         callbacks: {
           dragstart: this._onDragStart.bind(this),
@@ -776,7 +826,8 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
   }
 
   _onDragStart(event) {
-    if (event.target.classList.contains('pth-slot')) this._onDragSlot(event);
+    if (event.target.classList.contains('help-dice')) this._onDragHelpDice(event);
+    else if (event.target.classList.contains('pth-slot')) this._onDragSlot(event);
   }
 
   _onDragSlot(event) {
@@ -793,6 +844,23 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
 
     event.dataTransfer.setData("text/plain", JSON.stringify(dragData));
     this.actor.update({[`flags.tokenHotbar.${sectionKey}.${index}`]: null});
+  }
+
+  _onDragHelpDice(event) {
+    const dataset = event.target.dataset;
+    const key = dataset.key;
+
+    const helpDice = this.actor.help.active[key];
+    if (helpDice) {
+      const dto = {
+        key: key,
+        formula: helpDice.formula,
+        type: "help",
+        actorId: this.actorId,
+        tokenId: this.tokenId,
+      }
+      event.dataTransfer.setData("text/plain", JSON.stringify(dto));
+    }
   }
   // ==================== CURSOR =====================
 

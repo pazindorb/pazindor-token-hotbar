@@ -5,6 +5,7 @@
 #ui-bottom {
 
   #hotbar {
+    font-family: var(--font-default);
 
     #hotbar-controls-left, #hotbar-controls-right {
       height: 100%;
@@ -35,6 +36,7 @@
         transform: rotate(180deg);
 
         .value-path {
+          font-family: var(--font-default);
           width: 36px;
           height: 36px;
           background-color: #232324;
@@ -42,9 +44,11 @@
           border-color: #0c1f5e;
           border-width: 2px;
           text-align: center;
-          font-size: 24px;
-          font-family: 'Humaroid';
+          font-size: 18px;
+          font-weight: bold;
           pointer-events: all;
+          transform: rotate(180deg);
+          padding: 0;
         }
 
         .action-button, .next-turn-button {
@@ -100,25 +104,6 @@
           width: 100%;
           margin-bottom: 10px;
 
-          &.reverse-direction {
-            flex-direction: row-reverse;
-
-            #effects-tracker {
-              direction: rtl;
-            }
-
-            #help-tracker {
-              direction: ltr;
-            }
-
-            .letter-circle-icon {
-
-              span, i {
-                right: -4px;
-              }
-            }
-          }
-
           #effects-tracker {
             row-gap: 5px;
             column-gap: 3px;
@@ -150,16 +135,21 @@
                 height: 0px;
           
                 span, i {
+                  font-family: var(--font-default);
                   width: 17px;
                   height: 17px;          
                   text-shadow: none;
-                  background-color: #ffffff;
-                  color: #000000;
-                  border: 1px solid #000000;
+                  background-color: #dfdfdf;
+                  color: #183aa8;
+                  border: 1px solid #183aa8;
                   position: relative;
                   top: -6px;
-                  left: -4px;
+                  left: -2px;
                   padding: 0px;
+                  border-radius: 10px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
                 }
           
                 i {
@@ -167,7 +157,7 @@
                 }
 
                 span {
-                  font-weight: 100;
+                  font-weight: bold;
                   font-size: 14px;
                 }
               }
@@ -543,6 +533,89 @@
               width: 50px;
               height: 90px;
               padding-bottom: 65px;
+            }
+          }
+        }
+
+        .action-points-wrapper {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          position: absolute;
+          z-index: 2;
+          bottom: 15px;
+
+          height: 26px;
+          min-height: 26px;
+          border-radius: 4px;
+          border: 1px solid #262626;
+          background-color: #dfdfdf;
+          width: 140px;
+
+          .ap {
+            color: #610064;
+          }
+
+          .points {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-grow: 1;
+            width: 100px;
+
+            b {
+              color: #610064;
+              font-size: 16px;
+            }
+            
+            i { 
+              margin: 4px 2px 4px 2px;
+              font-size: 1.2em !important;
+            }
+          }
+
+          a {
+            width: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .spend-resource {
+            border-right: 1px solid #262626;
+          }
+
+          .regain-resource {
+            border-left: 1px solid #262626;
+          }
+        }
+
+        #help-tracker {
+          gap: 3px;
+          margin: 0;
+          direction: rtl;
+
+          .help-dice {
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            height: 30px;
+            width: 30px;
+            background-color: #dfdfdf;
+            color: #3f0344;
+            border: 1px solid #3f0344;
+            border-radius: 5px;
+
+            &.subtraction {
+              color: #b20000;
+            }
+
+            &:hover {
+              cursor: pointer;
+              box-shadow:  0 0 6px 0 inset #3f0344;
             }
           }
         }

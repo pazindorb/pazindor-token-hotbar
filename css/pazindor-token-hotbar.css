@@ -2,6 +2,9 @@
   --font-default: "Signika";
 }
 
+#ui-bottom #hotbar {
+  font-family: var(--font-default);
+}
 #ui-bottom #hotbar #hotbar-controls-left, #ui-bottom #hotbar #hotbar-controls-right {
   height: 100%;
   justify-content: end;
@@ -27,6 +30,7 @@
   transform: rotate(180deg);
 }
 #ui-bottom #hotbar #hotbar-controls-left .action-buttons .value-path, #ui-bottom #hotbar #hotbar-controls-left .next-turn .value-path, #ui-bottom #hotbar #hotbar-controls-right .action-buttons .value-path, #ui-bottom #hotbar #hotbar-controls-right .next-turn .value-path {
+  font-family: var(--font-default);
   width: 36px;
   height: 36px;
   background-color: #232324;
@@ -34,9 +38,11 @@
   border-color: #0c1f5e;
   border-width: 2px;
   text-align: center;
-  font-size: 24px;
-  font-family: "Humaroid";
+  font-size: 18px;
+  font-weight: bold;
   pointer-events: all;
+  transform: rotate(180deg);
+  padding: 0;
 }
 #ui-bottom #hotbar #hotbar-controls-left .action-buttons .action-button, #ui-bottom #hotbar #hotbar-controls-left .action-buttons .next-turn-button, #ui-bottom #hotbar #hotbar-controls-left .next-turn .action-button, #ui-bottom #hotbar #hotbar-controls-left .next-turn .next-turn-button, #ui-bottom #hotbar #hotbar-controls-right .action-buttons .action-button, #ui-bottom #hotbar #hotbar-controls-right .action-buttons .next-turn-button, #ui-bottom #hotbar #hotbar-controls-right .next-turn .action-button, #ui-bottom #hotbar #hotbar-controls-right .next-turn .next-turn-button {
   width: 36px;
@@ -84,18 +90,6 @@
   width: 100%;
   margin-bottom: 10px;
 }
-#ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper.reverse-direction {
-  flex-direction: row-reverse;
-}
-#ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper.reverse-direction #effects-tracker {
-  direction: rtl;
-}
-#ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper.reverse-direction #help-tracker {
-  direction: ltr;
-}
-#ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper.reverse-direction .letter-circle-icon span, #ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper.reverse-direction .letter-circle-icon i {
-  right: -4px;
-}
 #ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper #effects-tracker {
   row-gap: 5px;
   -moz-column-gap: 3px;
@@ -125,22 +119,27 @@
   height: 0px;
 }
 #ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper .effect-wrapper .status-stack .letter-circle-icon span, #ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper .effect-wrapper .status-stack .letter-circle-icon i {
+  font-family: var(--font-default);
   width: 17px;
   height: 17px;
   text-shadow: none;
-  background-color: #ffffff;
-  color: #000000;
-  border: 1px solid #000000;
+  background-color: #dfdfdf;
+  color: #183aa8;
+  border: 1px solid #183aa8;
   position: relative;
   top: -6px;
-  left: -4px;
+  left: -2px;
   padding: 0px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 #ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper .effect-wrapper .status-stack .letter-circle-icon i {
   font-size: 12px;
 }
 #ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper .effect-wrapper .status-stack .letter-circle-icon span {
-  font-weight: 100;
+  font-weight: bold;
   font-size: 14px;
 }
 #ui-bottom #hotbar.token-hotbar #action-bar .upper-wrapper .effect-wrapper img {
@@ -455,6 +454,74 @@
   width: 50px;
   height: 90px;
   padding-bottom: 65px;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar .action-points-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  z-index: 2;
+  bottom: 15px;
+  height: 26px;
+  min-height: 26px;
+  border-radius: 4px;
+  border: 1px solid #262626;
+  background-color: #dfdfdf;
+  width: 140px;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar .action-points-wrapper .ap {
+  color: #610064;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar .action-points-wrapper .points {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-grow: 1;
+  width: 100px;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar .action-points-wrapper .points b {
+  color: #610064;
+  font-size: 16px;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar .action-points-wrapper .points i {
+  margin: 4px 2px 4px 2px;
+  font-size: 1.2em !important;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar .action-points-wrapper a {
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar .action-points-wrapper .spend-resource {
+  border-right: 1px solid #262626;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar .action-points-wrapper .regain-resource {
+  border-left: 1px solid #262626;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar #help-tracker {
+  gap: 3px;
+  margin: 0;
+  direction: rtl;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar #help-tracker .help-dice {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  width: 30px;
+  background-color: #dfdfdf;
+  color: #3f0344;
+  border: 1px solid #3f0344;
+  border-radius: 5px;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar #help-tracker .help-dice.subtraction {
+  color: #b20000;
+}
+#ui-bottom #hotbar.token-hotbar #action-bar #help-tracker .help-dice:hover {
+  cursor: pointer;
+  box-shadow: 0 0 6px 0 inset #3f0344;
 }
 
 #roll-dialog .select-wrapper {

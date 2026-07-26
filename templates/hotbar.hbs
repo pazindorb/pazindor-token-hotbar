@@ -54,7 +54,7 @@
       {{#if @root.portraitOverlay}}<div class="portrait-overlay">{{{@root.portraitOverlay}}}</div>{{/if}}
 
       {{!-- HP Bar --}}
-      <div class="resource margin-top-10" data-tooltip="{{localize 'PTH.CURRENT_HP'}}">
+      <div class="resource margin-top-10" data-tooltip="{{localize 'PTH.CURRENT_HP'}}" {{#if isDc20}}style="bottom:40px;"{{/if}}>
         {{#if health.tempPath}}
         <div class="above-bar margin-top-auto">
           <div class="temporary-hp" data-tooltip="{{localize 'PTH.TEMPORARY_HP'}}">
@@ -79,7 +79,19 @@
           <a class="health regain-resource" data-action="regainHP" data-tooltip="{{localize "PTH.REGAIN_HP"}}"><i class="fas fa-solid fa-plus"></i></a>
         </div>
       </div>
+
+      {{!-- Action Points --}}
+      {{#if isDc20}}
+      <div class="action-points-wrapper">
+        <a class="ap spend-resource" data-action="spendAP" data-tooltip="{{localize 'dc20rpg.sheet.resource.useAp'}}"><i class="fas fa-solid fa-minus"></i></a>
+        <div class="points">
+          {{{icon-printer-empty actor.system.resources.ap.value actor.system.resources.ap.max 4 "fa-solid fa-dice-d6 ap" "fa-regular fa-dice-d6 ap" actor.system.globalModifier.prevent.goUnderAP "#b20000"}}}
+        </div>
+        <a class="ap regain-resource" data-action="regainAP" data-tooltip="{{localize 'dc20rpg.sheet.resource.regainAp'}}"><i class="fas fa-solid fa-plus"></i></a>
+      </div>
+      {{/if}}
     </div>
+    {{#if isDc20}}{{> "modules/pazindor-token-hotbar/templates/token-hotbar/help-tracker.hbs"}}{{/if}}
     {{/if}}
 
     {{!-- Section A --}}
@@ -133,7 +145,11 @@
     <div class="flexcol hotbar-controls action-buttons">
       {{#each actions}}
       {{#unless hide}}
-        <button type="button" class="action-button ui-control {{icon}} icon" data-action="{{key}}" data-tooltip="{{localize label}}"></button>
+        {{#if valuePath}} 
+          <input disabled class="value-path" type="number" value="{{valueFromPath valuePath @root.actor}}" data-tooltip="{{localize label}}">
+        {{else}}
+          <button type="button" class="action-button ui-control {{icon}} icon" data-action="{{key}}" data-tooltip="{{localize label}}"></button>
+        {{/if}}
       {{/unless}}
       {{/each}}
     </div>

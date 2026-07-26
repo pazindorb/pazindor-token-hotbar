@@ -1,8 +1,20 @@
 <div id="effects-tracker" style="grid-template-columns: repeat({{effects.rowSize}}, minmax(0, 1fr));">
-  {{#each effects.effects}}
+  {{#each effects.enabled}}
   <div class="effect-wrapper">
+    {{#if hotbarStack}}<div class="status-stack"><div class="letter-circle-icon"><span>{{hotbarStack}}</span></div></div>{{/if}}
     <div class="effect">
-      <img class="effect-img {{#if disabled}}off{{/if}}" src="{{img}}" data-hover="tooltip" data-effect-id="{{_id}}" data-turn-on="{{disabled}}"/>
+      <img class="effect-img {{#if disabled}}off{{/if}}" src="{{img}}" data-hover="tooltip" data-effect-id="{{_id}}" data-turn-on="{{disabled}}" 
+        {{#if @root.isDc20}}title="{{localize 'HOTBAR.EFFECT'}}{{#if hasManualEvent}}{{localize 'HOTBAR.MANUAL_TRIGGER'}}{{/if}}"{{/if}}/>
+    </div>
+  </div>
+  {{/each}}
+  <div class="effect-wrapper"></div>
+  {{#each effects.disabled}}
+  <div class="effect-wrapper">
+    {{#if hotbarStack}}<div class="status-stack"><div class="letter-circle-icon"><span>{{hotbarStack}}</span></div></div>{{/if}}
+    <div class="effect">
+      <img class="effect-img {{#if disabled}}off{{/if}}" src="{{img}}" data-hover="tooltip" data-effect-id="{{_id}}" data-turn-on="{{disabled}}" 
+        {{#if @root.isDc20}}title="{{localize 'HOTBAR.EFFECT'}}"{{/if}}/>
     </div>
   </div>
   {{/each}}
