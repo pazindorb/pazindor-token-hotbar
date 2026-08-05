@@ -7,6 +7,9 @@ export class TokenHotbarConfig extends BaseDialog {
     this.actor = actor;
     this.data = actor.flags.tokenHotbar;
     this.settings = game.settings.get("pazindor-token-hotbar", "tokenHotbarSettings");
+    if (PTH.collectResourcePaths) {
+      this.resources = PTH.collectResourcePaths(actor);
+    }
   }
 
   /** @override */
@@ -18,6 +21,7 @@ export class TokenHotbarConfig extends BaseDialog {
       title: "PTH.CONFIG_TITLE",
       icon: "fa-solid fa-gears",
     },
+    resizable: true
   }
 
 
@@ -44,6 +48,7 @@ export class TokenHotbarConfig extends BaseDialog {
       sectionA: "Section A [Right]",
       sectionB: "Section B [Left]",
     }
+    if (this.resources) context.resources = this.resources;
     return context;
   }
 

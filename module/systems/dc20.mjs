@@ -1,6 +1,8 @@
 import TokenHotbar from "../hotbar/hotbar.mjs";
 
 export function dc20Config() {
+  game.modules.get("pazindor-token-hotbar").title = "Token Hotbar"
+
   PTH.portraitOverlay = portraitOverlay;
 
   PTH.handleSlotUse = (slot, options) => {
@@ -70,6 +72,29 @@ export function dc20Config() {
     }
     return itemsToAdd;
   };
+  PTH.collectResourcePaths = (actor) => {
+    const res = actor.system.resources;
+    if (!res) return {};
+
+    const resources = {};
+    // Basic Resources
+    if (res.stamina) resources["system.resources.stamina.value"] = res.stamina.label;
+    if (res.mana) resources["system.resources.mana.value"] = res.mana.label;
+    if (res.grit) resources["system.resources.grit.value"] = res.grit.label;
+    if (res.restPoints) resources["system.resources.restPoints.value"] = res.restPoints.label;
+
+    // Custom Resources
+    Object.entries(res.custom).forEach(([key, resource]) =>  resources[`system.resources.custom.${key}.value`] = resource.label);
+
+    // Item charges
+    for (const item of actor.items) {
+      if (item.system?.costs?.charges?.maxChargesFormula) {
+        resources[`ITEM#${item._id}#system.costs.charges.current`] = item.name;
+        
+      }
+    }
+    return resources;
+  }
   
   PTH.actions = [
     {

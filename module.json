@@ -6,10 +6,10 @@
     "email": "xxpazindorxx@gmail.com",
     "discord": "Patryk#6024"
   }],
-  "version": "0.9.0",
+  "version": "1.0.0",
   "compatibility": {
-    "minimum": "13",
-    "verified": "13.351"
+    "minimum": 13,
+    "verified": "14.365"
   },
   "relationships": {
     "requires": [
@@ -17,8 +17,8 @@
         "id": "pazindor-dev-essentials",
         "type": "module",
         "compatibility": {
-          "minimum": "0.9.0",
-          "verified": "0.9.0"
+          "minimum": "1.0.0",
+          "verified": "1.0.0"
         }
       }
     ]
@@ -35,6 +35,6 @@
   "flags": {},
   "description": "<p>Token Hotbar module expands the abilities of the basic Macro Hotbar by adding, the ability to roll items, manage resources, and apply temporary effects.</p>",
   "url": "",
-  "manifest": "https://github.com/pazindorb/pazindor-token-hotbar/releases/download/0.9.0/module.json",
-  "download": "https://github.com/pazindorb/pazindor-token-hotbar/releases/download/0.9.0/pazindor-token-hotbar.zip"
+  "manifest": "https://github.com/pazindorb/pazindor-token-hotbar/releases/download/1.0.0/module.json",
+  "download": "https://github.com/pazindorb/pazindor-token-hotbar/releases/download/1.0.0/pazindor-token-hotbar.zip"
 }

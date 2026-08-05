@@ -9,6 +9,8 @@ export function registerHotbarRefreshHooks() {
   Hooks.on("createActiveEffect", (effect) => {if (ui.hotbar && hasActorParent(effect)) ui.hotbar.render()});
   Hooks.on("updateActiveEffect", (effect) => {if (ui.hotbar && hasActorParent(effect)) ui.hotbar.render()});
   Hooks.on("deleteActiveEffect", (effect) => {if (ui.hotbar && hasActorParent(effect)) ui.hotbar.render()});
+
+  Hooks.on("combatTurnChange", () => ui.hotbar.render());
 }
 
 function hasActorParent(object) {

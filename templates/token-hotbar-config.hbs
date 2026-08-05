@@ -66,7 +66,13 @@
       <legend>{{localize "PTH.HC.RESOURCE_1"}}</legend>
       <div class="form-group">
         <label>{{localize "PTH.HC.RESOURCE.PATH"}}</label>
+        {{#if resources}}
+        <select data-cType="string" data-path="data.resource1.path">
+          {{selectOptions resources selected=data.resource1.path blank=""}}
+        </select>
+        {{else}}
         <input type="text" data-path="data.resource1.path" value="{{data.resource1.path}}" data-cType="string"/>
+        {{/if}}
       </div>
       <div class="form-group">
         <label>{{localize "PTH.HC.RESOURCE.LABEL"}}</label>
@@ -83,7 +89,13 @@
       <legend>{{localize "PTH.HC.RESOURCE_2"}}</legend>
       <div class="form-group">
         <label>{{localize "PTH.HC.RESOURCE.PATH"}}</label>
+        {{#if resources}}
+        <select data-cType="string" data-path="data.resource2.path">
+          {{selectOptions resources selected=data.resource2.path blank=""}}
+        </select>
+        {{else}}
         <input type="text" data-path="data.resource2.path" value="{{data.resource2.path}}" data-cType="string"/>
+        {{/if}}
       </div>
       <div class="form-group">
         <label>{{localize "PTH.HC.RESOURCE.LABEL"}}</label>
@@ -100,7 +112,13 @@
       <legend>{{localize "PTH.HC.RESOURCE_3"}}</legend>
       <div class="form-group">
         <label>{{localize "PTH.HC.RESOURCE.PATH"}}</label>
+        {{#if resources}}
+        <select data-cType="string" data-path="data.resource3.path">
+          {{selectOptions resources selected=data.resource3.path blank=""}}
+        </select>
+        {{else}}
         <input type="text" data-path="data.resource3.path" value="{{data.resource3.path}}" data-cType="string"/>
+        {{/if}}
       </div>
       <div class="form-group">
         <label>{{localize "PTH.HC.RESOURCE.LABEL"}}</label>
