@@ -194,7 +194,10 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
   async _prepareTokenContext(context, token) {
     this.showTokenHotbar = true;
     this.actor = this._getActorFrom(token);
-    if (!this.actor) return;
+    if (!this.actor) {
+      this.showTokenHotbar = false;
+      return;
+    }
 
     let actorConfig = this.actor.flags.tokenHotbar;
     if (!actorConfig) {

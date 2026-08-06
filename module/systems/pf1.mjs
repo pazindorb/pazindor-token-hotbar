@@ -2,6 +2,7 @@ import TokenHotbar from "../hotbar/hotbar.mjs";
 import { RollDialog } from "../hotbar/roll-dialog.mjs";
 
 export function pf1Config() {
+  PTH.hideForActorType = ["haunt", "trap"];
   PTH.customDropHandler = dropHandler;
   PTH.customSlotConfigHandler = (slot) => {
     if (slot.slotType === "action") {

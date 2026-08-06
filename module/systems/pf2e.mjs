@@ -2,6 +2,7 @@ import TokenHotbar from "../hotbar/hotbar.mjs";
 import { RollDialog } from "../hotbar/roll-dialog.mjs";
 
 export function pf2eConfig() {
+  PTH.hideForActorType = ["party", "hazard", "loot"];
   PTH.portraitOverlay = portraitOverlay;
   PTH.customDropHandler = dropHandler;
 
@@ -91,19 +92,22 @@ export function pf2eConfig() {
       key: "rest",
       label: "PTH.PF2E.START_REST",
       icon: "fas fa-bed",
-      action: (actor, options) => game.pf2e.actions.restForTheNight({actors: [actor], event: options?.event})
+      action: (actor, options) => game.pf2e.actions.restForTheNight({actors: [actor], event: options?.event}),
+      hide: actor => actor.type !== "character"
     },
     {
       key: "initiative",
       label: "PTH.PF2E.INITIATIVE",
       icon: "fas fa-swords",
-      action: (actor, options) => rollInitiative(actor)
+      action: (actor, options) => rollInitiative(actor),
+      hide: actor => !actor.system.initiative
     },
     {
       key: "basicRoll",
       label: "PTH.PF2E.BASIC_ROLL",
       icon: "fas fa-dice",
-      action: (actor, options) => new RollDialog(actor, prepareRolls(actor)).render(true)
+      action: (actor, options) => new RollDialog(actor, prepareRolls(actor)).render(true),
+      hide: actor => actor.type === "vehicle"
     },
     {
       key: "recovery",

@@ -2,6 +2,7 @@ import TokenHotbar from "../hotbar/hotbar.mjs";
 import { RollDialog } from "../hotbar/roll-dialog.mjs";
 
 export function dnd5eConfig() {
+  PTH.hideForActorType = ["group", "encounter"];
   PTH.portraitOverlay = portraitOverlay;
   PTH.customDropHandler = dropHandler;
   
@@ -84,13 +85,15 @@ export function dnd5eConfig() {
       key: "longRest",
       label: "PTH.DND5E.START_REST.LONG",
       icon: "fas fa-campground",
-      action: (actor, options) => actor.longRest()
+      action: (actor, options) => actor.longRest(),
+      hide: (actor) => actor.system.isVehicle
     },
     {
       key: "shortRest",
       label: "PTH.DND5E.START_REST.SHORT",
       icon: "fas fa-utensils",
-      action: (actor, options) => actor.shortRest()
+      action: (actor, options) => actor.shortRest(),
+      hide: (actor) => actor.system.isVehicle
     },
     {
       key: "initiative",
@@ -102,7 +105,8 @@ export function dnd5eConfig() {
       key: "basicRoll",
       label: "PTH.DND5E.BASIC_ROLL",
       icon: "fas fa-dice",
-      action: (actor, options) => new RollDialog(actor, prepareRolls()).render(true)
+      action: (actor, options) => new RollDialog(actor, prepareRolls()).render(true),
+      hide: (actor) => actor.system.isVehicle
     },
     {
       key: "deathSave",

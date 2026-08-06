@@ -3,6 +3,7 @@ import TokenHotbar from "../hotbar/hotbar.mjs";
 export function dc20Config() {
   game.modules.get("pazindor-token-hotbar").title = "Token Hotbar"
 
+  PTH.hideForActorType = ["storage"];
   PTH.portraitOverlay = portraitOverlay;
 
   PTH.handleSlotUse = (slot, options) => {
