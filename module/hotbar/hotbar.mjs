@@ -208,6 +208,11 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     context.original = this.original;
     context.actorLink = this.actorLink;
 
+    if (PTH.hideForActorType.includes(this.actor.type)) {
+      this.showTokenHotbar = false;
+      return;
+    }
+
     const tokenHotbarSettings = game.settings.get("pazindor-token-hotbar", "tokenHotbarSettings");
     context.sectionA = this._prepareSectionSlots("sectionA", tokenHotbarSettings, actorConfig);
     context.sectionB = this._prepareSectionSlots("sectionB", tokenHotbarSettings, actorConfig);
@@ -241,7 +246,8 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     const tempHpPath = PTH.health.temp;
 
     const maxHP = PDE.utils.getValueFromPath(this.actor, maxHpPath);
-    const currentHP = PDE.utils.getValueFromPath(this.actor, currentHpPath);
+    const storedHP = PDE.utils.getValueFromPath(this.actor, currentHpPath);
+    const currentHP = PTH.health.reversed ? Math.max(maxHP - storedHP, 0) : storedHP;
     const tempHP = PDE.utils.getValueFromPath(this.actor, tempHpPath);
     let hpPercent = Math.ceil(100 * currentHP/maxHP);
     if (isNaN(hpPercent)) hpPercent = 0; 
@@ -533,6 +539,11 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
         if (deltaSub) return this._handleDeltaHpChange(Math.abs(value), true);
       }
 
+      if (path === currentHpPath && PTH.health.reversed && !isNaN(value)) {
+        const max = foundry.utils.getProperty(this.actor, PTH.health.max);
+        return this.actor.update({[path]: Math.clamp(max - value, 0, max)});
+      }
+
       if (!isNaN(value)) {
         // Handle Item update
         if (this.#isItemPath(path)) {
@@ -576,6 +587,11 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     const current = foundry.utils.getProperty(this.actor, currentHpPath);
     const max = foundry.utils.getProperty(this.actor, maxHpPath);
     const temp = foundry.utils.getProperty(this.actor, tempHpPath);
+
+    if (PTH.health.reversed) {
+      const delta = subtract ? value : -value;
+      return this.actor.update({[currentHpPath]: Math.clamp(current + delta, 0, max)});
+    }
 
     if (subtract) {
       if (temp) {
