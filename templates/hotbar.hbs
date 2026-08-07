@@ -67,7 +67,7 @@
           <a class="health spend-resource" data-action="spendHP" data-tooltip="{{localize "PTH.SPEND_HP"}}"><i class="fas fa-solid fa-minus"></i></a>
           <div class="resource-bar">
             <div class="health-bar-temp" style="width: {{health.percentTemp}}%"></div>
-            <div class="health-bar" style="width: {{health.percent}}%"></div>
+            <div class="health-bar" style="--health-percent: {{health.percent}}%"></div>
             <div class="resource-content">
               <div class="resource-values">
                 <input class="bar-input" data-cType="actor-numeric" data-path="{{health.currentPath}}" type="text" value="{{health.current}}" data-dtype="Number">

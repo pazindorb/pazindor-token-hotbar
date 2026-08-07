@@ -405,6 +405,12 @@
               .health-bar-temp {
                 background-color: #6195b3;
               }
+
+              .health-bar {
+                width: 100%;
+                background: linear-gradient(to right, #0b922d 0%, #0db337 50%, #0cc039 100%);
+                clip-path: inset(0 calc(100% - var(--health-percent)) 0 0);
+              }
             }
 
             .above-bar {
