@@ -4,7 +4,7 @@
     {{#if hotbarStack}}<div class="status-stack"><div class="letter-circle-icon"><span>{{hotbarStack}}</span></div></div>{{/if}}
     <div class="effect">
       <img class="effect-img {{#if disabled}}off{{/if}}" src="{{img}}" data-hover="tooltip" data-effect-id="{{_id}}" data-turn-on="{{disabled}}" 
-        {{#if @root.isDc20}}title="{{localize 'HOTBAR.EFFECT'}}{{#if hasManualEvent}}{{localize 'HOTBAR.MANUAL_TRIGGER'}}{{/if}}"{{/if}}/>
+        {{#if @root.isDc20}}title="{{localize 'PTH.EFFECT'}}{{#if hasManualEvent}}{{localize 'PTH.MANUAL_TRIGGER'}}{{/if}}"{{/if}}/>
     </div>
   </div>
   {{/each}}
@@ -14,7 +14,7 @@
     {{#if hotbarStack}}<div class="status-stack"><div class="letter-circle-icon"><span>{{hotbarStack}}</span></div></div>{{/if}}
     <div class="effect">
       <img class="effect-img {{#if disabled}}off{{/if}}" src="{{img}}" data-hover="tooltip" data-effect-id="{{_id}}" data-turn-on="{{disabled}}" 
-        {{#if @root.isDc20}}title="{{localize 'HOTBAR.EFFECT'}}"{{/if}}/>
+        {{#if @root.isDc20}}title="{{localize 'PTH.EFFECT'}}"{{/if}}/>
     </div>
   </div>
   {{/each}}
