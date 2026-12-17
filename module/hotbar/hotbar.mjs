@@ -436,7 +436,6 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
 
   _dc20SpecificContext(context) {
     context.isDc20 = true;
-    context.help = this.actor.help.active;
   }
   // ==================== CONTEXT =====================
 
@@ -491,12 +490,6 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
       if (!confirmed) return;
       const effect = this._getEffect(dataset.effectId);
       if (effect) effect.delete();
-    }
-    if (event.target.classList.contains('help-dice') || event.target.parentElement.classList.contains('help-dice')) {
-      let key = event.target.dataset?.key;
-      if (!key) key = event.target.parentElement.dataset?.key;
-      const confirmed = await PDE.InputDialog.confirm(game.i18n.localize("PTH.DC20.HELP_DICE_DELETE"));
-      if (confirmed) this.actor.help.clear(key);
     }
   }
 
@@ -718,7 +711,7 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
       // Override drop behavior
       if (this.lockHotbar) return;
       new foundry.applications.ux.DragDrop.implementation({
-        dragSelector: ".slot.full, .help-dice",
+        dragSelector: ".slot.full",
         dropSelector: ".slot",
         callbacks: {
           dragstart: this._onDragStart.bind(this),
@@ -845,8 +838,7 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
   }
 
   _onDragStart(event) {
-    if (event.target.classList.contains('help-dice')) this._onDragHelpDice(event);
-    else if (event.target.classList.contains('pth-slot')) this._onDragSlot(event);
+    if (event.target.classList.contains('pth-slot')) this._onDragSlot(event);
   }
 
   _onDragSlot(event) {
@@ -865,22 +857,6 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     this.actor.update({[`flags.tokenHotbar.${sectionKey}.${index}`]: null});
   }
 
-  _onDragHelpDice(event) {
-    const dataset = event.target.dataset;
-    const key = dataset.key;
-
-    const helpDice = this.actor.help.active[key];
-    if (helpDice) {
-      const dto = {
-        key: key,
-        formula: helpDice.formula,
-        type: "help",
-        actorId: this.actorId,
-        tokenId: this.tokenId,
-      }
-      event.dataTransfer.setData("text/plain", JSON.stringify(dto));
-    }
-  }
   // ==================== CURSOR =====================
 
   #isItemPath(path) {

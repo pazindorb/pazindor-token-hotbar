@@ -7,6 +7,13 @@ export function registerTokenHotbarKeybindings() {
     precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL,
   });
 
+  game.keybindings.register("pazindor-token-hotbar", `swapMode`, {
+    name: `Swap between Token and Macro mode`,
+    editable: [{key: "Backquote", modifiers: ['Shift']}],
+    onDown: () => ui.hotbar._onSwap(),
+    precedence: CONST.KEYBINDING_PRECEDENCE.NORMAL,
+  });
+
   const defaultKeybindings = [
     "Digit1", "Digit2", "Digit3", "Digit4", "Digit5",
     "Digit6", "Digit7", "Digit8", "Digit9", "Digit0",

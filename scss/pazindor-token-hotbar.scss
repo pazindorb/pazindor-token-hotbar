@@ -596,35 +596,6 @@
             border-left: 1px solid #262626;
           }
         }
-
-        #help-tracker {
-          gap: 3px;
-          margin: 0;
-          direction: rtl;
-
-          .help-dice {
-            margin-top: 3px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            
-            height: 30px;
-            width: 30px;
-            background-color: #dfdfdf;
-            color: #3f0344;
-            border: 1px solid #3f0344;
-            border-radius: 5px;
-
-            &.subtraction {
-              color: #b20000;
-            }
-
-            &:hover {
-              cursor: pointer;
-              box-shadow:  0 0 6px 0 inset #3f0344;
-            }
-          }
-        }
       }
     }
   }

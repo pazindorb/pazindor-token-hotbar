@@ -60,7 +60,7 @@ export function registerTokenHotbarSettings() {
     config: true,
     default: "#ffffff",
     name: "PTH.SETTINGS.RESOURCE_1_COLOR",
-    type: String
+    type: new foundry.data.fields.ColorField({nullable: false})
   });
 
   game.settings.register("pazindor-token-hotbar", "resource2Path", {
@@ -84,7 +84,7 @@ export function registerTokenHotbarSettings() {
     config: true,
     default: "#ffffff",
     name: "PTH.SETTINGS.RESOURCE_2_COLOR",
-    type: String
+    type: new foundry.data.fields.ColorField({nullable: false})
   });
 
   game.settings.register("pazindor-token-hotbar", "resource3Path", {
@@ -108,6 +108,6 @@ export function registerTokenHotbarSettings() {
     config: true,
     default: "#ffffff",
     name: "PTH.SETTINGS.RESOURCE_3_COLOR",
-    type: String
+    type: new foundry.data.fields.ColorField({nullable: false})
   });
 }

@@ -119,7 +119,7 @@ export function dc20Config() {
       key: "help",
       label: "PTH.DC20.HELP_ACTION",
       icon: "fas fa-handshake-angle",
-      action: (actor, options) => {if (actor.resources.ap.checkAndSpend(1)) actor.help.prepare()}
+      action: (actor, options) => {if (actor.resources.ap.checkAndSpend(1)) actor.help.grantDice()}
     },
     {
       key: "basicAction",
