@@ -7,6 +7,7 @@ import { daggerheartConfig } from "./systems/daggerheart.mjs";
 import { dc20Config } from "./systems/dc20.mjs";
 import { dnd5eConfig } from "./systems/dnd5e.mjs";
 import { drawSteelConfig } from "./systems/draw-steel.mjs";
+import { nimbleConfig } from "./systems/nimble.mjs";
 import { pf1Config } from "./systems/pf1.mjs";
 import { pf2eConfig } from "./systems/pf2e.mjs";
 
@@ -28,6 +29,7 @@ Hooks.once("init", async function() {
     case "dc20rpg": dc20Config(); break;
     case "daggerheart": daggerheartConfig(); break;
     case "draw-steel": drawSteelConfig(); break;
+    case "nimble": nimbleConfig(); break;
   }
 });
 

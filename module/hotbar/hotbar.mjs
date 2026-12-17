@@ -1,5 +1,6 @@
 import { openTokenHotbarConfig } from "./token-hotbar-config.mjs";
 import { overrideCoreKeybindActions } from '../configs/keybindings.mjs'
+import { getResourceColor } from "../configs/settings.mjs";
 
 export default class TokenHotbar extends foundry.applications.ui.Hotbar { 
 
@@ -337,6 +338,7 @@ export default class TokenHotbar extends foundry.applications.ui.Hotbar {
     for (let i = 0; i < size; i++) {
       const slot = section[i];
       if (!slot) continue;
+      if (PTH.isSlotValid && PTH.isSlotValid(slot, this.actor)) continue;
 
       const obj = fromUuidSync(slot.uuid);
       if (!obj) {
@@ -875,17 +877,17 @@ function prepareTokenHotbarActorConfig() {
     sectionA: {},
     sectionB: {},
     resource1: {
-      color: game.settings.get("pazindor-token-hotbar", "resource1Color"),
+      color: getResourceColor(1),
       path: game.settings.get("pazindor-token-hotbar", "resource1Path"),
       label: game.settings.get("pazindor-token-hotbar", "resource1Name")
     },
     resource2: {
-      color: game.settings.get("pazindor-token-hotbar", "resource2Color"),
+      color: getResourceColor(2),
       path: game.settings.get("pazindor-token-hotbar", "resource2Path"),
       label: game.settings.get("pazindor-token-hotbar", "resource2Name")
     },
     resource3: {
-      color: game.settings.get("pazindor-token-hotbar", "resource3Color"),
+      color: getResourceColor(3),
       path: game.settings.get("pazindor-token-hotbar", "resource3Path"),
       label: game.settings.get("pazindor-token-hotbar", "resource3Name")
     },

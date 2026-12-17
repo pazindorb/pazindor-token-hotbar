@@ -176,5 +176,20 @@
   "PTH.DRAW_STEEL.FILTER.MAIN": "Main Action",
   "PTH.DRAW_STEEL.FILTER.MANEUVER": "Maneuver",
   "PTH.DRAW_STEEL.FILTER.TRIGGERED": "Triggered Action",
-  "PTH.DRAW_STEEL.FILTER.MOVE": "Move Action"
+  "PTH.DRAW_STEEL.FILTER.MOVE": "Move Action",
+
+  "PTH.NIMBLE.FIELD_REST": "Take a Field Rest",
+  "PTH.NIMBLE.SAFE_REST": "Take a Safe Rest",
+  "PTH.NIMBLE.INITIATIVE": "Roll for Initiative",
+  "PTH.NIMBLE.BASIC_ROLL": "Roll Check/Save",
+  "PTH.NIMBLE.DYING": "You are Dying",
+  "PTH.NIMBLE.MANA": "Mana",
+  "PTH.NIMBLE.WOUNDS": "Wounds",
+  "PTH.NIMBLE.ACTIONS": "Actions",
+  "PTH.NIMBLE.FILTER.FREE_ACTION": "Free Action",
+  "PTH.NIMBLE.FILTER.ACTION_1": "1 Action",
+  "PTH.NIMBLE.FILTER.ACTION_2": "2 Actions",
+  "PTH.NIMBLE.FILTER.ACTION_3_PLUS": "3+ Actions",
+  "PTH.NIMBLE.FILTER.REACTION": "Reaction",
+  "PTH.NIMBLE.FILTER.SPELL": "Spell"
 }

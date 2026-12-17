@@ -111,3 +111,8 @@ export function registerTokenHotbarSettings() {
     type: new foundry.data.fields.ColorField({nullable: false})
   });
 }
+
+export function getResourceColor(index) {
+  const color = game.settings.get("pazindor-token-hotbar", `resource${index}Color`);
+  return color?.css ?? color?.toString() ?? "#ffffff";
+}

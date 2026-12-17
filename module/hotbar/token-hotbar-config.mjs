@@ -1,4 +1,5 @@
 import { BaseDialog } from "/modules/pazindor-dev-essentials/module/dialog/base-dialog.mjs";
+import { getResourceColor } from "../configs/settings.mjs";
 
 export class TokenHotbarConfig extends BaseDialog {
 
@@ -63,17 +64,17 @@ export class TokenHotbarConfig extends BaseDialog {
   async _onDefault(event, target) {
     event.preventDefault();
     this.data.resource1 = {
-      color: game.settings.get("pazindor-token-hotbar", "resource1Color"),
+      color: getResourceColor(1),
       path: game.settings.get("pazindor-token-hotbar", "resource1Path"),
       label: game.settings.get("pazindor-token-hotbar", "resource1Name")
     },
     this.data.resource2 = {
-      color: game.settings.get("pazindor-token-hotbar", "resource2Color"),
+      color: getResourceColor(2),
       path: game.settings.get("pazindor-token-hotbar", "resource2Path"),
       label: game.settings.get("pazindor-token-hotbar", "resource2Name")
     },
     this.data.resource3 = {
-      color: game.settings.get("pazindor-token-hotbar", "resource3Color"),
+      color: getResourceColor(3),
       path: game.settings.get("pazindor-token-hotbar", "resource3Path"),
       label: game.settings.get("pazindor-token-hotbar", "resource3Name")
     }
